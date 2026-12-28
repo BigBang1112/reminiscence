@@ -27,4 +27,10 @@ class GameCode
     {
         return Dev::ReadUInt32(m_address + offset);
     }
+
+    // Instructions refer to other places by the distance from their end, which is right after these 4 bytes
+    uint64 ReadAddress(uint offset)
+    {
+        return m_address + offset + 4 + Dev::ReadInt32(m_address + offset);
+    }
 }

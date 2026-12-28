@@ -10,7 +10,7 @@ void ApplyPatches()
     ApplyStationVideos();
     ApplyReplayBackground();
 #else
-    warn("Station videos and replay backgrounds only work in the 64-bit version of the game. Start that version to use them.");
+    warn("Station videos, replay backgrounds, and the achievements in the old solo menu only work in the 64-bit version of the game. Start that version to use them.");
 #endif
 }
 
@@ -18,6 +18,10 @@ void RevertPatches()
 {
     RevertStationVideos();
     RevertReplayBackground();
+
+#if MANIA64
+    RevertAchievements();
+#endif
 }
 
 void Main()
@@ -32,6 +36,10 @@ void Main()
         // The still image would be visible for a moment if the opened station had to wait
         UpdateOpenedStation();
         UpdateReplayBackground();
+
+#if MANIA64
+        UpdateAchievements();
+#endif
 
         if (Time::Now >= g_nextUpdate) {
             UpdateStationVideos();
@@ -52,6 +60,12 @@ void UpdateAfterSettings()
 {
     g_checkedFile = 0;
     g_nextUpdate = 0;
+
+#if MANIA64
+    if (!Setting_Achievements) {
+        RevertAchievements();
+    }
+#endif
 }
 
 void OnEnabled()

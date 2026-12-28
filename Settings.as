@@ -10,6 +10,9 @@ bool Setting_ReplayBackgrounds = true;
 [Setting category="General" name="Open the old menu automatically" description="The official title packs start with the menu from ManiaPlanet 3. You can switch between the menus in Plugins > Reminiscence."]
 bool Setting_OldMenu = false;
 
+[Setting category="General" name="Fill the achievements in the old solo menu" description="The old solo menu lists the maps where the selected player has skill points. Without this, the list stays empty."]
+bool Setting_Achievements = true;
+
 // Choices for single title packs as JSON, such as {"TMStadium@nadeo":{"OldMenu":false}}
 [Setting hidden]
 string Setting_TitleChoices = "{}";
